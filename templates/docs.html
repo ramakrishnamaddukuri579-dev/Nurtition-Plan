@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .doc-section {
+        margin-bottom: 40px;
+        line-height: 1.6;
+    }
+    .doc-section h1, .doc-section h2, .doc-section h3 {
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+    .doc-section code {
+        background: rgba(0,0,0,0.1);
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-family: monospace;
+    }
+    body.dark .doc-section code {
+        background: rgba(255,255,255,0.1);
+    }
+    .doc-section pre {
+        background: #1e293b;
+        color: #e5e7eb;
+        padding: 15px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin-bottom: 15px;
+    }
+    .doc-section table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+    .doc-section th, .doc-section td {
+        border: 1px solid #cbd5e1;
+        padding: 8px;
+        text-align: left;
+    }
+    body.dark .doc-section th, body.dark .doc-section td {
+        border-color: #475569;
+    }
+</style>
+
+<div class="docs-container" style="background: var(--card); padding: 30px; border-radius: 12px;">
+    <h1 style="text-align: center; margin-bottom: 30px; font-size: 2em; color: var(--accent);">Project Documentation</h1>
+    {{ docs_html|safe }}
+</div>
+{% endblock %}
